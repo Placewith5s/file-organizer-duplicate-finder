@@ -42,10 +42,23 @@ func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read s
 		return
 	}
 
+	var hashes [][]byte
+
 	for i := 0; i < len(dir_entry); i++ {
 		var target_file string = dir_entry[i].Name()
 		var old_path string = dir_to_read + "/" + target_file
 		var new_path string = nodot_ext + "/" + target_file
+
+		file_content, read_err := os.ReadFile(
+			old_path)
+		if read_err != nil {
+			fmt.Printf("Cannot get %s' file content!", target_file)
+			fmt.Print(read_err)
+			return
+		}
+
+		var new_hash []byte = get_hash(string(file_content))
+		hashes = append(hashes, new_hash)
 
 		if strings.HasSuffix(
 			target_file, extension) {
@@ -70,6 +83,8 @@ func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read s
 				nodot_ext)
 		}
 	}
+
+	log_dupl_hashes(hashes)
 }
 
 func do_extension(extension string, dir_entry []os.DirEntry, dir_to_read string) {
