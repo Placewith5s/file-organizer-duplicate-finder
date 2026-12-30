@@ -3,7 +3,7 @@ It automatically sorts files into folders according to their extensions. For exa
 
 - Scan a directory and identify file types
 - Organize files into extension-based folders
-- Calculate file hashes to detect duplicate contents (no)
+- Calculate file hashes to detect duplicate contents
 - Preview planned changes before moving files
 - Generate a report containing organized files and duplicate candidates (no)
 
