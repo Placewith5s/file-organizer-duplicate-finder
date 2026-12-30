@@ -36,6 +36,12 @@ func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read s
 		return
 	}
 
+	if len(dir_entry) == 0 {
+		fmt.Println(
+			"Empty folder. Please restart program! Exiting...")
+		return
+	}
+
 	for i := 0; i < len(dir_entry); i++ {
 		var target_file string = dir_entry[i].Name()
 		var old_path string = dir_to_read + "/" + target_file
