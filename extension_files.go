@@ -36,12 +36,6 @@ func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read s
 		return
 	}
 
-	if len(dir_entry) == 0 {
-		fmt.Println(
-			"Empty folder. Please restart program! Exiting...")
-		return
-	}
-
 	var hashes [][]byte
 
 	for i := 0; i < len(dir_entry); i++ {
@@ -88,6 +82,12 @@ func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read s
 }
 
 func do_extension(extension string, dir_entry []os.DirEntry, dir_to_read string) {
+	if len(dir_entry) == 0 {
+		fmt.Println(
+			"Empty folder. Please restart program! Exiting...")
+		return
+	}
+
 	log_extension(extension, dir_entry)
 	organize_extension(
 		extension,
