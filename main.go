@@ -24,5 +24,17 @@ func main() {
 	}
 
 	//fmt.Println("Folder entry:", dir_entry)
-	do_extension(".ts", dir_entry, dir_to_read)
+	var extension_to_organize string
+	fmt.Println("Type extension: ")
+	fmt.Scanln(&extension_to_organize)
+	if extension_to_organize == "" {
+		fmt.Println(
+			"Invalid extension! Please restart program! Exiting...")
+		return
+	}
+
+	do_extension(
+		extension_to_organize,
+		dir_entry,
+		dir_to_read)
 }
