@@ -15,6 +15,17 @@ func log_extension(extension string, dir_entry []os.DirEntry) {
 	}
 }
 
+func move_extensions(old_path string, new_path string, nodot_ext string) {
+	move_err := os.Rename(
+		old_path,
+		new_path)
+	if move_err != nil {
+		fmt.Printf("Cannot move %s folder!", nodot_ext)
+		fmt.Print(move_err)
+		return
+	}
+}
+
 func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read string) {
 	var nodot_ext string = dir_to_read + "/../" + strings.Trim(extension, ".")
 
@@ -32,15 +43,25 @@ func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read s
 
 		if strings.HasSuffix(
 			target_file, extension) {
-
-			move_err := os.Rename(
+			fmt.Printf(
+				"Old path: %s New path: %s\n",
 				old_path,
 				new_path)
-			if move_err != nil {
-				fmt.Printf("Cannot move %s folder!", nodot_ext)
-				fmt.Print(move_err)
+
+			var confirm_str string
+			fmt.Println("Confirm? (y/n) ")
+			fmt.Scanln(&confirm_str)
+
+			if confirm_str == "n" {
+				fmt.Println(
+					"OK! Please restart program! Exiting...")
 				return
 			}
+
+			move_extensions(
+				old_path,
+				new_path,
+				nodot_ext)
 		}
 	}
 }

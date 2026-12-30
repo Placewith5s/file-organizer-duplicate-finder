@@ -4,7 +4,7 @@ It automatically sorts files into folders according to their extensions. For exa
 - Scan a directory and identify file types
 - Organize files into extension-based folders
 - Calculate file hashes to detect duplicate contents (no)
-- Preview planned changes before moving files (no)
+- Preview planned changes before moving files
 - Generate a report containing organized files and duplicate candidates (no)
 
 Sources: [golang projects ideas for beginners](https://www.geeksforgeeks.org/blogs/golang-projects-ideas-for-beginners/)
