@@ -7,7 +7,14 @@ import (
 )
 
 func log_extension(extension string, dir_entry []os.DirEntry) {
+	var bound_count int = len(dir_entry)
+
 	for i := 0; i < len(dir_entry); i++ {
+		if bound_count >= max_bounds {
+			fmt.Println("[log extension]: Max bounds!")
+			return
+		}
+
 		if strings.HasSuffix(
 			dir_entry[i].Name(), extension) {
 			fmt.Println(dir_entry[i])
@@ -36,9 +43,15 @@ func organize_extension(extension string, dir_entry []os.DirEntry, dir_to_read s
 		return
 	}
 
+	var bound_count int = len(dir_entry)
 	var hashes [][]byte
 
 	for i := 0; i < len(dir_entry); i++ {
+		if bound_count >= max_bounds {
+			fmt.Println("[organize extension]: Max bounds!")
+			return
+		}
+
 		var target_file string = dir_entry[i].Name()
 		var old_path string = dir_to_read + "/" + target_file
 		var new_path string = nodot_ext + "/" + target_file
